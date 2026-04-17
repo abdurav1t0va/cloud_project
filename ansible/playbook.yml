@@ -1,0 +1,19 @@
+- hosts: web
+  become: yes
+
+  tasks:
+    - name: Install nginx
+      pacman:
+        name: nginx
+        state: present
+
+    - name: Start nginx
+      systemd:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy website
+      copy:
+        src: ../website/index.html
+        dest: /usr/share/nginx/html/index.html
